@@ -1,0 +1,30 @@
+const { Client, GatewayIntentBits } = require('discord.js');
+const { joinVoiceChannel } = require('@discordjs/voice');
+const express = require("express");
+
+const client = new Client({
+  intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildVoiceStates]
+});
+
+const TOKEN = process.env.TOKEN;
+const GUILD_ID = " 1450234452792836109ID";
+const CHANNEL_ID = "1450234453711392904 ID";
+
+client.once("ready", async () => {
+  console.log(`Logged in as ${client.user.tag}`);
+
+  const channel = await client.channels.fetch(CHANNEL_ID);
+
+  joinVoiceChannel({
+    channelId: channel.id,
+    guildId: GUILD_ID,
+    adapterCreator: channel.guild.voiceAdapterCreator,
+  });
+});
+
+client.login(TOKEN);
+
+// prevent sleep
+const app = express();
+app.get("/", (req, res) => res.send("Bot alive"));
+app.listen(3000, () => console.log("Web server ready"));
